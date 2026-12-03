@@ -1,6 +1,6 @@
 # 7 · Linux TPM — shipped behind a flag, never compiled
 
-[← build log](06-build-log.md) · [index](README.md)
+[← how we know it works](05-verification.md) · [index](README.md)
 
 > **Status.** `src/desktop/linux.rs` implements the full `Backend` trait against
 > the real `tss-esapi` 7.7 API, behind the **off-by-default** `linux-tpm`
@@ -160,4 +160,4 @@ unvalidated TPM path degrades rather than breaking the app.
 
 ---
 
-[← build log](06-build-log.md) · [index](README.md)
+[← how we know it works](05-verification.md) · [index](README.md)

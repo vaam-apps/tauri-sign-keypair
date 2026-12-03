@@ -103,9 +103,7 @@ export default defineMd3Config({
           { text: "3 · Platforms", link: "/03-platforms" },
           { text: "4 · The two-key model", link: "/04-two-key-model" },
           { text: "5 · How we know it works", link: "/05-verification" },
-          { text: "6 · Build log", link: "/06-build-log" },
           { text: "7 · Linux TPM", link: "/07-linux-tpm" },
-          { text: "8 · Attestation", link: "/08-attestation" },
         ],
       },
       {

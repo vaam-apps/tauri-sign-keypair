@@ -221,5 +221,5 @@ demo. **generateKey() — ambient only** gives you a usable key there.
   know why any of this is shaped the way it is.
 - [The two-key model](./04-two-key-model.md) — why `ambient` and `user_present` are
   separate keys.
-- [Attestation](./08-attestation.md) — why `hardwareBacked` is the device's own word
+- [Keys and backing](./keys.md#what-hardwarebacked-does-not-tell-you) — why `hardwareBacked` is the device's own word
   for it, and should not gate a high-value operation on its own.

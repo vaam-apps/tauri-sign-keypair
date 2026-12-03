@@ -1,6 +1,6 @@
 # 5 · How we know it works
 
-[← two-key model](04-two-key-model.md) · [index](README.md) · next: [Build log →](06-build-log.md)
+[← two-key model](04-two-key-model.md) · [index](README.md) · next: [Linux TPM →](07-linux-tpm.md)
 
 ---
 
@@ -156,4 +156,4 @@ cd src-tauri/gen/android && ./gradlew :tauri-plugin-sign-keypair:testDebugUnitTe
 
 ---
 
-[← two-key model](04-two-key-model.md) · [index](README.md) · next: [Build log →](06-build-log.md)
+[← two-key model](04-two-key-model.md) · [index](README.md) · next: [Linux TPM →](07-linux-tpm.md)

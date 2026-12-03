@@ -140,7 +140,7 @@ flowchart LR
 
 The probe deliberately performs a **write**, not a read: an unsigned binary is
 allowed to read that keychain, so a read-based probe passes and then every real
-call fails. See the [build log](06-build-log.md) — that was a real bug.
+call fails. That was a real bug, found while the plugin was built.
 
 ---
 
