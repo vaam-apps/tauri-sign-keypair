@@ -5,7 +5,7 @@ short version of something the [explainer](./README.md) explains properly.
 
 ## 1. Install the Rust crate and the JS package
 
-Pin the tag. The plugin is not on crates.io or npm, deliberately: four languages
+Pin the tag. The plugin is deliberately not on crates.io or npm. Four languages
 ship from one tag, and publishing only the Rust and JS halves would let the native
 sides drift out of step with them.
 
@@ -15,8 +15,8 @@ npm install github:vaam-apps/tauri-sign-keypair#v0.2.0
 ```
 
 Without `--tag` / `#v0.2.0` you track `main`, which is not a release and may contain
-half-finished work. Keep the two in step: a Rust crate and a JS package from
-different commits disagree about the wire vocabulary, and that shows up as an
+half-finished work. Keep the two in step. A Rust crate and a JS package from
+different commits disagree about the wire vocabulary. That shows up as an
 unrecognised protection tag at the first `generateDeviceKeys()` call rather than at
 build time.
 
@@ -45,9 +45,9 @@ In `src-tauri/capabilities/default.json`:
 }
 ```
 
-`sign-keypair:default` allows all five commands. None of them can leak key material
-— they return public halves, a backing tag and signatures — but `delete_key` has a
-real blast radius: it strands a device whose backend registration points at the
+`sign-keypair:default` allows all five commands. None of them can leak key material:
+they return public halves, a backing tag and signatures. But `delete_key` has a
+real blast radius. It strands a device whose backend registration points at the
 deleted key. An app that never needs to unenrol from the frontend should list the
 individual permissions it wants instead:
 
@@ -219,9 +219,9 @@ let compact = jws::compact(&signing_input, &signature);
 
 `jws::signing_input` takes the payload as an already-serialized string rather
 than a `serde_json::Value`, and the plugin exposes no `sign_compact_jws` IPC
-command. Both are the same decision: re-encoding a map reorders its keys, and a
-payload whose key order differs between what the caller sees and what was signed
-fails verification on the server with nothing useful in the logs.
+command. Both are the same decision: re-encoding a map reorders its keys. Say the key order
+differs between what the caller sees and what was signed. Then the payload fails
+verification on the server, with nothing useful in the logs.
 
 ## Try the example app
 
@@ -234,7 +234,7 @@ cd examples/tauri-app && npm install && npm run tauri dev
 ```
 
 On desktop, **generateDeviceKeys()** fails with `hardware_unavailable` and the
-ambient key is rolled back: that is the enrolment rollback working, not a broken
+ambient key is rolled back. That is the enrolment rollback working, not a broken
 demo. **generateKey() — ambient only** gives you a usable key there.
 
 ## Next
