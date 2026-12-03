@@ -95,6 +95,27 @@ export default defineMd3Config({
         ],
       },
       {
+        text: "Reference",
+        items: [
+          { text: "Platform support", link: "/platform-support" },
+          { text: "Keys and backing", link: "/keys" },
+        ],
+      },
+      {
+        text: "Architecture",
+        items: [
+          { text: "Overview", link: "/architecture/README" },
+          { text: "Introduction and goals", link: "/architecture/01-introduction-and-goals" },
+          { text: "Context and scope", link: "/architecture/03-context-and-scope" },
+          { text: "Solution strategy", link: "/architecture/04-solution-strategy" },
+          { text: "Building blocks", link: "/architecture/05-building-block-view" },
+          { text: "Decisions", link: "/architecture/09-architecture-decisions" },
+          { text: "Quality requirements", link: "/architecture/10-quality-requirements" },
+          { text: "Risks", link: "/architecture/11-risks-and-technical-debt" },
+          { text: "Glossary", link: "/architecture/12-glossary" },
+        ],
+      },
+      {
         text: "Understanding it, in order",
         items: [
           { text: "Overview & vocabulary", link: "/README" },
@@ -103,9 +124,7 @@ export default defineMd3Config({
           { text: "3 · Platforms", link: "/03-platforms" },
           { text: "4 · The two-key model", link: "/04-two-key-model" },
           { text: "5 · How we know it works", link: "/05-verification" },
-          { text: "6 · Build log", link: "/06-build-log" },
           { text: "7 · Linux TPM", link: "/07-linux-tpm" },
-          { text: "8 · Attestation", link: "/08-attestation" },
         ],
       },
       {

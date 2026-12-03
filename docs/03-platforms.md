@@ -38,14 +38,14 @@ exported. Putting it on the `true` side would be a claim the plugin cannot back.
 
 ## What each target actually gets you
 
-| Target | Backend | Backing | `hardwareBacked` | Verified? |
-|---|---|---|---|---|
-| **Android** | AndroidKeyStore + BiometricPrompt | `strongbox` → `tee` → `software` | true on real hardware | ✅ emulator (reports `software` — correct, see below) |
-| **iOS** | Secure Enclave, `SecKeyCreateSignature` | `secure_enclave` / `keychain` | **true** | ✅ simulator, real Secure Enclave |
-| **macOS** | Security.framework FFI | `secure_enclave` / `keychain` → `software` | true *if signed & entitled* | ⚠️ fall-back path only |
-| **Windows** | CNG, Microsoft Platform Crypto Provider (TPM) | `tee` → `software` | true with a TPM | ⚠️ type-checked only — no Windows machine |
-| **Linux** | — software only, [by decision](07-linux-tpm.md) — | `software` | false | ✅ via software tests |
-| **Web** | WebCrypto, non-extractable `CryptoKey` | `software` | false | ✅ unit tests |
+| Target      | Backend                                           | Backing                                    | `hardwareBacked`            | Verified?                                             |
+| ----------- | ------------------------------------------------- | ------------------------------------------ | --------------------------- | ----------------------------------------------------- |
+| **Android** | AndroidKeyStore + BiometricPrompt                 | `strongbox` → `tee` → `software`           | true on real hardware       | ✅ emulator (reports `software` — correct, see below) |
+| **iOS**     | Secure Enclave, `SecKeyCreateSignature`           | `secure_enclave` / `keychain`              | **true**                    | ✅ simulator, real Secure Enclave                     |
+| **macOS**   | Security.framework FFI                            | `secure_enclave` / `keychain` → `software` | true *if signed & entitled* | ⚠️ fall-back path only                                |
+| **Windows** | CNG, Microsoft Platform Crypto Provider (TPM)     | `tee` → `software`                         | true with a TPM             | ⚠️ type-checked only — no Windows machine             |
+| **Linux**   | — software only, [by decision](07-linux-tpm.md) — | `software`                                 | false                       | ✅ via software tests                                 |
+| **Web**     | WebCrypto, non-extractable `CryptoKey`            | `software`                                 | false                       | ✅ unit tests                                         |
 
 ---
 
@@ -138,9 +138,9 @@ flowchart LR
     style OK fill:#c8e6c9,stroke:#2e7d32
 ```
 
-The probe deliberately performs a **write**, not a read: an unsigned binary is
+The probe deliberately performs a **write**, not a read. An unsigned binary is
 allowed to read that keychain, so a read-based probe passes and then every real
-call fails. See the [build log](06-build-log.md) — that was a real bug.
+call fails. That was a real bug, found while the plugin was built.
 
 ---
 

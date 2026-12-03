@@ -79,9 +79,15 @@ The generated reference for these is
 
 - **Android.** `BiometricPrompt` needs the host activity to be a `FragmentActivity`.
   Tauri's generated activity extends `AppCompatActivity`, which is one, so nothing is
-  required unless you have replaced it. No manifest permissions are needed.
+  required unless you have replaced it. A user-present `sign()` on a
+  non-`FragmentActivity` fails with `keystore_failure` rather than prompting. No
+  manifest permissions are needed. AndroidKeyStore needs none, and
+  `androidx.biometric` has not needed `USE_BIOMETRIC` since it moved to the
+  unified prompt.
 - **iOS.** Nothing to configure. An app that shows Face ID should still carry
-  `NSFaceIDUsageDescription` in `Info.plist`, as Apple requires.
+  `NSFaceIDUsageDescription` in `Info.plist`, as Apple requires. The plugin does
+  not use `NSFaceIDUsageDescription`-gated APIs directly — the Security framework
+  raises the prompt during `SecKeyCreateSignature`.
 - **macOS.** A Secure Enclave key needs a code-signed build with a
   `keychain-access-groups` entitlement. Without one the plugin falls back to the
   software signer and reports `software` — it does not fail.
@@ -128,6 +134,10 @@ returns a compact JWS, `header.payload.signature`, under a fixed
 `{"alg":"ES256","typ":"JWT"}` header. If you need a raw 64-byte `r‖s` signature over
 your own signing input instead, use `signRaw`.
 
+The API is shaped around one specific job rather than a general-purpose crypto
+surface. It builds a JSON payload, wraps it in a fixed
+`{"alg":"ES256","typ":"JWT"}` header, signs, and emits compact JWS.
+
 In an ordinary browser, outside Tauri, the same code runs against a WebCrypto
 backend instead, which reports `software`.
 
@@ -160,9 +170,10 @@ enrolment; any ES256-capable JWS library will do. Two things to know:
 
 - An ES256 signature is exactly 64 bytes, `r‖s`. A 70–72-byte DER signature is the
   wrong format, and a bug there fails roughly 1 time in 256 rather than every time.
-- Signatures are not stable. Android, the Secure Enclave and WebCrypto use a random
-  `k`, so signing the same payload twice gives different signatures. Never use one
-  as a cache key or an idempotency token.
+- Signatures are not stable. The Rust fallback uses RFC 6979 deterministic `k`;
+  AndroidKeyStore, the Secure Enclave and WebCrypto use a random `k`. All are
+  valid ES256. Signing the same payload twice will usually give two different
+  signatures — never treat a signature as a cache key or an idempotency token.
 
 ## 7. Handle the errors that matter
 
@@ -179,6 +190,15 @@ a user-present signature, and each needs different handling:
 None of the first three is a reason to log the user out or to re-run enrolment. An
 unfamiliar code arrives as `unknown`, with the platform's original string on
 `rawCode`.
+
+## The default biometric prompt copy is a placeholder — override it
+
+The Android prompt's default title (`"Authentication required"`) and cancel
+button (`"Cancel"`) are used **only** when a `sign()` call for a user-present
+key omits `reason`. Every call site should pass its own localized `reason`,
+which both the Android `BiometricPrompt` and the iOS `LAContext.localizedReason`
+show in its place. Treat seeing the default string in production as a bug: a
+call that forgot to localize its prompt.
 
 ## From Rust
 
@@ -197,9 +217,11 @@ let signature = signer.sign(DEFAULT_KEY_ID, signing_input.as_bytes(), None)?;
 let compact = jws::compact(&signing_input, &signature);
 ```
 
-`jws::signing_input` takes the payload as an already-serialized string: re-encoding
-a map reorders its keys, and a payload whose key order differs from what was signed
-fails verification on the server.
+`jws::signing_input` takes the payload as an already-serialized string rather
+than a `serde_json::Value`, and the plugin exposes no `sign_compact_jws` IPC
+command. Both are the same decision: re-encoding a map reorders its keys, and a
+payload whose key order differs between what the caller sees and what was signed
+fails verification on the server with nothing useful in the logs.
 
 ## Try the example app
 
@@ -221,5 +243,5 @@ demo. **generateKey() — ambient only** gives you a usable key there.
   know why any of this is shaped the way it is.
 - [The two-key model](./04-two-key-model.md) — why `ambient` and `user_present` are
   separate keys.
-- [Attestation](./08-attestation.md) — why `hardwareBacked` is the device's own word
+- [Keys and backing](./keys.md#what-hardwarebacked-does-not-tell-you) — why `hardwareBacked` is the device's own word
   for it, and should not gate a high-value operation on its own.
