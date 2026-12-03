@@ -95,6 +95,21 @@ export default defineMd3Config({
         ],
       },
       {
+        text: "Reference",
+        items: [
+          { text: "Platform support", link: "/platform-support" },
+          { text: "Keys and backing", link: "/keys" },
+        ],
+      },
+      {
+        text: "Architecture",
+        items: [
+          { text: "Introduction and goals", link: "/architecture/01-introduction-and-goals" },
+          { text: "Solution strategy", link: "/architecture/04-solution-strategy" },
+          { text: "Quality requirements", link: "/architecture/10-quality-requirements" },
+        ],
+      },
+      {
         text: "Understanding it, in order",
         items: [
           { text: "Overview & vocabulary", link: "/README" },
