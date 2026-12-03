@@ -65,7 +65,7 @@ flowchart TB
 
 The platform stores the policy **with the key**. One alias cannot be both
 prompting and silent, and rewriting it to switch would destroy the key. So the
-protection level is permanent from the moment of creation — which is also why an
+protection level is permanent from the moment of creation. That is also why an
 unrecognised protection tag is a hard failure rather than a default.
 
 ### What the split actually buys
@@ -136,7 +136,7 @@ Less than it first reads. Both platforms accept the **device credential**
 (passcode / screen lock) alongside biometrics, and neither invalidates a key on
 the credential branch. So the flag only bites on the biometry branch.
 
-That does not open a hole, and the reason is worth internalising: **both
+That does not open a hole. The reason is worth internalising: **both
 platforms require the existing credential before they will accept a newly
 enrolled biometric.** An attacker who can add a fingerprint already holds what
 the surviving branch would have asked for. The flag is a statement of intent

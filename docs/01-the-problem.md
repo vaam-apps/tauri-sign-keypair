@@ -141,8 +141,8 @@ flowchart LR
 This is why the plugin has no `importKey`, and why
 [`MIGRATION.md`](../MIGRATION.md) describes migration *strategies* rather than
 providing a migration *function*. Moving a fleet onto hardware keys is a
-product decision (do you force it? offer it? gate a new feature on it?), not
-something a library can do behind your back.
+product decision, not something a library can do behind your back. Do you force
+it? Offer it? Gate a new feature on it?
 
 ---
 
