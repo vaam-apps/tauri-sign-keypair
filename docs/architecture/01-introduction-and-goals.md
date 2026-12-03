@@ -24,21 +24,21 @@ element where there is one. Where there is none, the plugin says so.
 ## Why this exists
 
 A device-bound authentication scheme needs to sign requests with a key that is
-provably tied to one device. The common approach — generate an EC key pair in
-JavaScript (or in Rust) and put it in storage — has two weaknesses this plugin
+provably tied to one device. The common approach is to generate an EC key pair in
+JavaScript (or in Rust) and put it in storage. It has two weaknesses this plugin
 exists to remove.
 
 ### 1. The key stops being extractable
 
 An in-process signer has to pull the raw private scalar into memory on every
-signature, because that is the only place it can compute with it. For a
-device-bound credential that is the wrong posture: anything that can read the
-process — a debugger, a heap dump, a memory-disclosure bug, a compromised
-dependency running in the WebView — sees the credential.
+signature. That is the only place it can compute with it. For a device-bound
+credential that is the wrong posture: anything that can read the process sees
+the credential. That includes a debugger, a heap dump, a memory-disclosure bug,
+or a compromised dependency running in the WebView.
 
-With this plugin there is nothing to read. The keystore hands back an opaque
-handle whose `getEncoded()` is `null` on Android, and the signature is computed
-by the secure element on both mobile platforms.
+With this plugin there is nothing to read. On Android the keystore hands back
+an opaque handle whose `getEncoded()` is `null`. On both mobile platforms the
+secure element computes the signature.
 
 This is proven, not asserted — see [Verification](./10-quality-requirements.md).
 
@@ -50,9 +50,9 @@ costs the same thread that paints the UI. Moving signing into the platform's own
 keystore lets the secure element — or, on a real TEE/StrongBox device, dedicated
 silicon — do that work instead.
 
-No benchmark is claimed here: the number depends heavily on the device, the
-build, and whether the platform is running on real hardware or an emulator with
-a software keymaster. Moving the arithmetic out of JavaScript is the right
+No benchmark is claimed here. The number depends heavily on the device, the
+build, and whether the platform runs on real hardware or on an emulator with a
+software keymaster. Moving the arithmetic out of JavaScript is the right
 direction on any device where it matters.
 
 ### Existing devices
