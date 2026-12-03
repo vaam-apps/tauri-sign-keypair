@@ -106,7 +106,9 @@ export default defineMd3Config({
         items: [
           { text: "Introduction and goals", link: "/architecture/01-introduction-and-goals" },
           { text: "Solution strategy", link: "/architecture/04-solution-strategy" },
+          { text: "Building blocks", link: "/architecture/05-building-block-view" },
           { text: "Quality requirements", link: "/architecture/10-quality-requirements" },
+          { text: "Glossary", link: "/architecture/12-glossary" },
         ],
       },
       {

@@ -1,0 +1,23 @@
+# Building block view
+
+## Where things live in the repo
+
+```
+src/                    Rust plugin core
+ ├── lib.rs             registration, the SignKeypairExt trait
+ ├── commands.rs        the five IPC commands
+ ├── models.rs          the wire vocabulary (KeyBacking, KeyProtection, …)
+ ├── error.rs           SignerErrorCode + the {code, message} wire error
+ ├── asn1.rs            DER ➜ P1363  (Rust copy)
+ ├── mobile.rs          adapter to the Kotlin / Swift plugins
+ └── desktop/
+     ├── mod.rs         Backend trait + one-time probe/dispatch
+     ├── macos.rs       Secure Enclave via Security.framework FFI
+     └── software.rs    p256, one file per key
+
+android/…/              Kotlin: SecureKeyStore, BiometricPrompt, Wire, codec
+ios/Sources/SignKeypair/ Swift: Plugin, Wire, codec
+guest-js/               TypeScript API + WebCrypto fallback
+darwin_tests/           standalone SwiftPM tests (symlinks to the real sources)
+examples/tauri-app/     runnable demo for all targets
+```
