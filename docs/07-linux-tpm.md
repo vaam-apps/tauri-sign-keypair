@@ -1,4 +1,4 @@
-# 7 · Linux TPM — shipped behind a flag, never compiled
+# 7 · Linux TPM — shipped behind a flag, never run
 
 [← how we know it works](05-verification.md) · [index](README.md)
 
