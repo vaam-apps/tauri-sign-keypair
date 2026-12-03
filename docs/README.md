@@ -23,9 +23,9 @@ Read in order:
 Your backend wants to know that a request really came from *this* phone. So the
 phone holds a private key and signs each request; the backend holds the matching
 public key and checks the signature. The whole scheme collapses if the private
-key can be copied off the device — so this plugin never lets the key exist
-outside the phone's **secure element**: a separate chip that generates the key
-internally, signs on request, and has no API to export it. When a platform has
+key can be copied off the device. So this plugin never lets the key exist
+outside the phone's **secure element**. That is a separate chip that generates
+the key internally, signs on request, and has no API to export it. When a platform has
 no such chip, the plugin says so honestly rather than pretending.
 
 ```mermaid
