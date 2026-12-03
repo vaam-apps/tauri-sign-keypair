@@ -20,10 +20,10 @@ fail there rather than at a server, weeks later, roughly 1 request in 256.
 
 On desktop, `generateDeviceKeys()` **fails** with `hardware_unavailable`, and
 `getKey()` immediately afterwards returns `null`. That is not a broken demo: it
-is the enrolment rollback working. The ambient key is created, the user-present
-key is refused because there is no secure element to enforce presence, and the
-ambient key is then deleted so the device is left exactly as it started rather
-than holding a key the backend has never seen.
+is the enrolment rollback working. The ambient key is created. The user-present
+key is refused, because there is no secure element to enforce presence. Then the
+ambient key is deleted, so the device is left exactly as it started rather than
+holding a key the backend has never seen.
 
 Press `generateKey() — ambient only` to get a usable key on this platform.
 
@@ -45,6 +45,6 @@ npm run tauri android dev
 npm run tauri ios dev
 ```
 
-Those need the Android SDK / Xcode, and are where the plugin actually does what
-it exists to do: `generateDeviceKeys()` succeeds, `hardwareBacked` is true, and
-signing with the user-present key raises a biometric prompt.
+Those need the Android SDK / Xcode. They are where the plugin actually does what
+it exists to do. There, `generateDeviceKeys()` succeeds, `hardwareBacked` is
+true, and signing with the user-present key raises a biometric prompt.
