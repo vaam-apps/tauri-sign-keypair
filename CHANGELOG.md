@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.1](https://github.com/vaam-apps/tauri-sign-keypair/compare/v0.2.0...v0.2.1) (2026-12-03)
+
+
+### Documentation
+
+* pin the install to v0.2.0, and write up the attestation gap ([45eb062](https://github.com/vaam-apps/tauri-sign-keypair/commit/45eb062d532667e3d7148ddf6a1d8d113aabba61))
+* plain-language pass and the missing modules in the code map ([#5](https://github.com/vaam-apps/tauri-sign-keypair/issues/5)) ([4ff4cfe](https://github.com/vaam-apps/tauri-sign-keypair/commit/4ff4cfe9b677c379970e1db8c36d824113a84e84))
+* publish the explainer series as a VitePress site ([#3](https://github.com/vaam-apps/tauri-sign-keypair/issues/3)) ([aba92e7](https://github.com/vaam-apps/tauri-sign-keypair/commit/aba92e7caf8c973e5fd997d20f1a75ef3e91b6b3))
+* tiny pages, a small arc42 and a short README ([#4](https://github.com/vaam-apps/tauri-sign-keypair/issues/4)) ([c53bb34](https://github.com/vaam-apps/tauri-sign-keypair/commit/c53bb34c6165a91f544d011997bafef1e8a41c74))
+
 ## [0.2.0](https://github.com/vaam-apps/tauri-sign-keypair/compare/v0.1.0...v0.2.0) (2026-09-22)
 
 
