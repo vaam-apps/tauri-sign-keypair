@@ -134,9 +134,9 @@ returns a compact JWS, `header.payload.signature`, under a fixed
 `{"alg":"ES256","typ":"JWT"}` header. If you need a raw 64-byte `r‖s` signature over
 your own signing input instead, use `signRaw`.
 
-The API is shaped around one specific job — build a JSON payload, wrap it in a
-fixed `{"alg":"ES256","typ":"JWT"}` header, sign, emit compact JWS — rather than
-a general-purpose crypto surface.
+The API is shaped around one specific job rather than a general-purpose crypto
+surface. It builds a JSON payload, wraps it in a fixed
+`{"alg":"ES256","typ":"JWT"}` header, signs, and emits compact JWS.
 
 In an ordinary browser, outside Tauri, the same code runs against a WebCrypto
 backend instead, which reports `software`.

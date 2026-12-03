@@ -78,8 +78,8 @@ file, and the server has no way to tell. Closing that needs *attestation* — a
 certificate the silicon vendor signed — and this plugin does not implement any.
 
 That is the largest open gap in the design, and it is not uniform across
-platforms: Android offers real key attestation, iOS only attests a *different*
-key that you then have to bind to this one, and macOS offers nothing at all.
+platforms. Android offers real key attestation. iOS only attests a *different*
+key that you then have to bind to this one. macOS offers nothing at all.
 
 Until then, treat `hardwareBacked` as a useful signal for logging and risk
 scoring — not as something to gate a high-value operation on by itself.

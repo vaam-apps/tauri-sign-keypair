@@ -138,7 +138,7 @@ flowchart LR
     style OK fill:#c8e6c9,stroke:#2e7d32
 ```
 
-The probe deliberately performs a **write**, not a read: an unsigned binary is
+The probe deliberately performs a **write**, not a read. An unsigned binary is
 allowed to read that keychain, so a read-based probe passes and then every real
 call fails. That was a real bug, found while the plugin was built.
 
