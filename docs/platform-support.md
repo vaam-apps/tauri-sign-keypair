@@ -59,7 +59,7 @@ key store, which this plugin does not use.
 (`cargo check --target x86_64-pc-windows-msvc`), clippy clean. **Not verified:**
 anything at runtime — there was no Windows machine to run it on.
 
-## Linux TPM is behind a feature flag, and has never been compiled
+## Linux TPM is behind a feature flag, and has never been run
 
 ```toml
 tauri-plugin-sign-keypair = { version = "…", features = ["linux-tpm"] }
