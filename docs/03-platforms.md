@@ -72,10 +72,10 @@ flowchart TB
     style SOFT fill:#ffcdd2,stroke:#c62828
 ```
 
-The probe runs **once**. Re-probing per call would mean a machine whose secure
-element became unavailable mid-session could silently start issuing software
-keys *under the same key id* — the caller would see a key id it recognises with
-a backing it did not expect, which is exactly the confusion `hardwareBacked`
+The probe runs **once**. With a probe per call, a machine whose secure element
+became unavailable mid-session could silently start issuing software keys
+*under the same key id*. The caller would see a key id it recognises with a
+backing it did not expect. That is exactly the confusion `hardwareBacked`
 exists to prevent.
 
 ---
@@ -94,11 +94,11 @@ flowchart LR
 ```
 
 The second one deserves the emphasis. There is no secure element to withhold a
-signature and no platform prompt to raise, so a "user-present" key would sign
-happily with **nobody at the keyboard**. Issuing one would make every downstream
-check that compares protection against key id — an audit log, a risk score, a
-backend that demands the prompting key for a transfer — assert something untrue
-about how the signature was produced.
+signature and no platform prompt to raise. So a "user-present" key would sign
+happily with **nobody at the keyboard**. Some downstream checks compare
+protection against key id: an audit log, a risk score, a backend that demands
+the prompting key for a transfer. Issuing such a key would make every one of
+them assert something untrue about how the signature was produced.
 
 The consequence is that a browser or a Windows build **cannot do user-present
 operations at all**. That is the correct outcome: a degraded target, not a
@@ -112,11 +112,13 @@ quietly-equivalent one.
 
 An Android emulator ships a **software keymaster**. `capabilities()` there
 reports `software` and `hardwareBacked: false` — the plugin being honest, not
-broken. What an emulator *does* prove is everything except residency: that the
-key is created in AndroidKeyStore rather than process memory, that
-`getEncoded()` is null, that the DER→P1363 conversion is right, that
-BiometricPrompt is raised with the authenticators the key was created with, and
-that the signature verifies.
+broken. What an emulator *does* prove is everything except residency:
+
+- the key is created in AndroidKeyStore rather than process memory;
+- `getEncoded()` is null;
+- the DER→P1363 conversion is right;
+- BiometricPrompt is raised with the authenticators the key was created with;
+- the signature verifies.
 
 An iOS simulator on Apple silicon is different — it exposes a **real** Secure
 Enclave, which is why the iOS test shows `hardwareBacked: true`.

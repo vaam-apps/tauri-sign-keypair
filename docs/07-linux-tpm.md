@@ -1,18 +1,18 @@
-# 7 · Linux TPM — shipped behind a flag, never compiled
+# 7 · Linux TPM — shipped behind a flag, never run
 
 [← how we know it works](05-verification.md) · [index](README.md)
 
 > **Status.** `src/desktop/linux.rs` implements the full `Backend` trait against
-> the real `tss-esapi` 7.7 API, behind the **off-by-default** `linux-tpm`
+> the real `tss-esapi` 7.7 API. It sits behind the **off-by-default** `linux-tpm`
 > feature.
 >
-> It **compiles** — CI builds it on a Linux runner with `libtss2-dev` and it
-> passes `clippy -D warnings`, as a required check. It has **never been run
-> against a TPM**. Compiling is not working: the command sequence, the object
-> attributes, the blob round-trip and the `r`/`s` padding are all unexercised.
+> It **compiles**. CI builds it on a Linux runner with `libtss2-dev`, and it
+> passes `clippy -D warnings` as a required check. Compiling is not working:
+> the command sequence, the object attributes, the blob round-trip and the
+> `r`/`s` padding are all unexercised. It has **never been run against a TPM**.
 >
-> With the flag off — the default — none of it is compiled and every other
-> target is unaffected.
+> With the flag off, the default, none of it is compiled. Every other target is
+> unaffected.
 
 This document is the design it implements, the reasoning about what could and
 could not be verified, and the steps to actually validate it.
@@ -39,8 +39,8 @@ flowchart TB
 The Windows backend ships because it **type-checks against the real API
 bindings** (`cargo check --target x86_64-pc-windows-msvc`). No equivalent
 verification exists for Linux: the Tauri Linux target cannot even be
-cross-checked from macOS, because its GTK/WebKit dependencies need system
-libraries that pkg-config cannot find for a foreign target.
+cross-checked from macOS. Its GTK/WebKit dependencies need system libraries
+that pkg-config cannot find for a foreign target.
 
 ---
 
@@ -63,9 +63,9 @@ flowchart LR
 
 Unlike Android and iOS, where the secure element is always there and always
 reachable by any app, a Linux TPM is opt-in system administration. That does not
-make the backend worthless — a managed fleet can configure it — but it does mean
-the software fallback stays the common path, so the *urgency* is lower than the
-Windows or macOS equivalents.
+make the backend worthless: a managed fleet can configure it. But the software
+fallback stays the common path, so the *urgency* is lower than the Windows or
+macOS equivalents.
 
 ---
 
@@ -90,7 +90,7 @@ tss-esapi = { version = "7", optional = true }
 
 ### The key lifecycle
 
-TPM keys are not simply "stored under a name" the way AndroidKeyStore aliases or
+TPM keys are not "stored under a name" the way AndroidKeyStore aliases or
 NCrypt key names are. The usual pattern:
 
 ```mermaid
@@ -121,8 +121,8 @@ Two details that differ from every other backend here:
   non-migratable. Without them the key can be duplicated to another TPM, and the
   backend would be reporting `tee` for something extractable.
 - **The blobs go on disk, not in the TPM.** Persisting a key inside the TPM
-  (`EvictControl`) consumes scarce NV storage — a few dozen slots on typical
-  hardware — so a library that persists per key would exhaust it. The encrypted
+  (`EvictControl`) consumes scarce NV storage: a few dozen slots on typical
+  hardware. A library that persists per key would exhaust it. The encrypted
   blob on disk is the standard trade: it is useless without *this* TPM.
 
 ### Reporting and refusals
@@ -153,8 +153,8 @@ dir, `backing: "software"`, `hardwareBacked: false`, `user_present` refused.
 Fully implemented and covered by the seven desktop tests.
 
 **With `linux-tpm` on:** the probe runs first. It opens `/dev/tpmrm0` (or
-`$TCTI`) and *creates and deletes* a key — not merely opening the device, which
-succeeds on machines whose TPM then refuses key creation. If anything fails, the
+`$TCTI`) and *creates and deletes* a key. Merely opening the device is not
+enough: that succeeds on machines whose TPM then refuses key creation. If anything fails, the
 software signer takes over and reports `software` honestly. So even an enabled,
 unvalidated TPM path degrades rather than breaking the app.
 

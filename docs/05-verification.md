@@ -31,8 +31,8 @@ flowchart LR
 | Any, on-device  | `crypto.subtle.verify` in the WebView | the example app's **verify** button |
 
 All of them also assert the signature is **exactly 64 bytes**. A DER signature is
-70–72 bytes and would fail verification roughly 1 time in 256 rather than every
-time — which is precisely the bug that ships.
+70–72 bytes. It would fail verification roughly 1 time in 256 rather than every
+time, which is precisely the bug that ships.
 
 ---
 
@@ -55,7 +55,7 @@ flowchart TB
 ```
 
 Each expected value was computed independently, re-encoded to DER, and confirmed
-with `openssl dgst -sha256 -verify` against the real public key — so the
+with `openssl dgst -sha256 -verify` against the real public key. So the
 expectations are anchored to a third-party implementation, not to our own output.
 
 **Why known answers rather than round-trips:** a round-trip can be
@@ -63,11 +63,15 @@ self-consistently wrong. An encoder and a decoder sharing the same padding bug
 cancel each other out and the test passes. A fixed input with a fixed expected
 output cannot do that.
 
-Covered in each language: a short `r`, a short `s`, both short, a high-bit
-component carrying DER's `0x00` sign byte, the `r=1, s=2` extreme, a zero
-component, long-form lengths, an always-64-bytes property check, and ten
-malformed inputs (empty, truncated, wrong tag, overrunning length, zero-length
-INTEGER, trailing bytes) that must fail cleanly rather than read out of bounds.
+Covered in each language:
+
+- a short `r`, a short `s`, both short;
+- a high-bit component carrying DER's `0x00` sign byte;
+- the `r=1, s=2` extreme, a zero component, long-form lengths;
+- an always-64-bytes property check;
+- ten malformed inputs that must fail cleanly rather than read out of bounds:
+  empty, truncated, wrong tag, overrunning length, zero-length INTEGER,
+  trailing bytes.
 
 ---
 
@@ -108,9 +112,9 @@ flowchart TB
 ```
 
 **96 tests run without any device.** The Swift suite is a standalone SwiftPM
-package whose sources are *symlinks* to the files the plugin ships — so it
-exercises the real code, not a copy that could drift, and it needs no simulator,
-no Tauri runtime and no keychain.
+package whose sources are *symlinks* to the files the plugin ships. So it
+exercises the real code, not a copy that could drift. It needs no simulator, no
+Tauri runtime and no keychain.
 
 ---
 

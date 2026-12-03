@@ -9,7 +9,7 @@ device.
 
 ## Install
 
-Pin the tag. This plugin is not on crates.io or npm, deliberately: four
+Pin the tag. This plugin is deliberately not on crates.io or npm. Four
 languages ship from one tag, and publishing only the Rust and JS halves would
 let the native sides drift out of step with them.
 

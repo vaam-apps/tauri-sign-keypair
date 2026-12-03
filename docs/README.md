@@ -13,7 +13,7 @@ Read in order:
 | 3   | **[Platforms](03-platforms.md)**               | Six targets, four levels of protection. What each one really gives you.                            |
 | 4   | **[The two-key model](04-two-key-model.md)**   | Why two keys instead of one, and what breaks if you use one.                                       |
 | 5   | **[How we know it works](05-verification.md)** | Testing strategy: known-answer vectors, cross-validation, and what an emulator can't prove.        |
-| 7   | **[Linux TPM](07-linux-tpm.md)**               | The design for the one backend that is not implemented, and the reasoning for not shipping it yet. |
+| 7   | **[Linux TPM](07-linux-tpm.md)**               | The TPM backend behind the off-by-default `linux-tpm` flag: its design, what could and could not be verified, and how to validate it. |
 
 
 ---
@@ -23,9 +23,9 @@ Read in order:
 Your backend wants to know that a request really came from *this* phone. So the
 phone holds a private key and signs each request; the backend holds the matching
 public key and checks the signature. The whole scheme collapses if the private
-key can be copied off the device — so this plugin never lets the key exist
-outside the phone's **secure element**: a separate chip that generates the key
-internally, signs on request, and has no API to export it. When a platform has
+key can be copied off the device. So this plugin never lets the key exist
+outside the phone's **secure element**. That is a separate chip that generates
+the key internally, signs on request, and has no API to export it. When a platform has
 no such chip, the plugin says so honestly rather than pretending.
 
 ```mermaid
