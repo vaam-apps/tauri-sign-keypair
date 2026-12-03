@@ -6,14 +6,14 @@ JWS before. It starts from "what is a signature" and ends at "why is there a
 
 Read in order:
 
-| # | Document | What it answers |
-|---|---|---|
-| 1 | **[The problem](01-the-problem.md)** | What is this for? What is a device-bound key, and why not just store a password? |
-| 2 | **[How it works](02-how-it-works.md)** | What actually happens when you call `signCompactJws()`. The layers, the data, the diagrams. |
-| 3 | **[Platforms](03-platforms.md)** | Six targets, four levels of protection. What each one really gives you. |
-| 4 | **[The two-key model](04-two-key-model.md)** | Why two keys instead of one, and what breaks if you use one. |
-| 5 | **[How we know it works](05-verification.md)** | Testing strategy: known-answer vectors, cross-validation, and what an emulator can't prove. |
-| 7 | **[Linux TPM](07-linux-tpm.md)** | The design for the one backend that is not implemented, and the reasoning for not shipping it yet. |
+| #   | Document                                       | What it answers                                                                                    |
+| --- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| 1   | **[The problem](01-the-problem.md)**           | What is this for? What is a device-bound key, and why not just store a password?                   |
+| 2   | **[How it works](02-how-it-works.md)**         | What actually happens when you call `signCompactJws()`. The layers, the data, the diagrams.        |
+| 3   | **[Platforms](03-platforms.md)**               | Six targets, four levels of protection. What each one really gives you.                            |
+| 4   | **[The two-key model](04-two-key-model.md)**   | Why two keys instead of one, and what breaks if you use one.                                       |
+| 5   | **[How we know it works](05-verification.md)** | Testing strategy: known-answer vectors, cross-validation, and what an emulator can't prove.        |
+| 7   | **[Linux TPM](07-linux-tpm.md)**               | The design for the one backend that is not implemented, and the reasoning for not shipping it yet. |
 
 
 ---

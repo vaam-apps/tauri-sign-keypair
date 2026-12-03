@@ -6,20 +6,20 @@ element where there is one. Where there is none, the plugin says so.
 
 ## Quality goals
 
-| Priority | Goal | Where it is explained |
-| --- | --- | --- |
-| 1 | The private key is never extractable on a device with a secure element | [Platform support](../platform-support.md) |
-| 2 | The reported backing is never stronger than the real one | [Keys and backing](../keys.md) |
-| 3 | Enrolment is all or nothing: both keys, or neither | [Keys and backing](../keys.md) |
-| 4 | Signing runs off the UI thread and out of JavaScript | [Why this exists](#why-this-exists) |
+| Priority | Goal                                                                   | Where it is explained                      |
+| -------- | ---------------------------------------------------------------------- | ------------------------------------------ |
+| 1        | The private key is never extractable on a device with a secure element | [Platform support](../platform-support.md) |
+| 2        | The reported backing is never stronger than the real one               | [Keys and backing](../keys.md)             |
+| 3        | Enrolment is all or nothing: both keys, or neither                     | [Keys and backing](../keys.md)             |
+| 4        | Signing runs off the UI thread and out of JavaScript                   | [Why this exists](#why-this-exists)        |
 
 ## Stakeholders
 
-| Who | What they need |
-| --- | --- |
-| Developers of a Tauri v2 app | One API on every target, and an honest `hardwareBacked` |
-| The app's backend | A compact JWS it can verify with the public key sent at enrolment |
-| The person using the app | A biometric or passcode prompt only for sensitive operations |
+| Who                          | What they need                                                    |
+| ---------------------------- | ----------------------------------------------------------------- |
+| Developers of a Tauri v2 app | One API on every target, and an honest `hardwareBacked`           |
+| The app's backend            | A compact JWS it can verify with the public key sent at enrolment |
+| The person using the app     | A biometric or passcode prompt only for sensitive operations      |
 
 ## Why this exists
 

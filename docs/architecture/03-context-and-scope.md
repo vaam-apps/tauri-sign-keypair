@@ -16,11 +16,11 @@ flowchart LR
 
 ## What crosses each boundary
 
-| Boundary | What crosses it | Source |
-| --- | --- | --- |
-| WebView to Rust, over the Tauri IPC | Five commands; bytes as unpadded base64url, because the IPC carries JSON | [Solution strategy](./04-solution-strategy.md), [How it works](../02-how-it-works.md) |
-| Rust to the key store | A signing request; a signature and the public half come back, never the private key | [Platform support](../platform-support.md) |
-| App to its backend | The public key as a JWK at enrolment, then a compact JWS on each request | [Getting started](../getting-started.md) |
+| Boundary                            | What crosses it                                                                     | Source                                                                                |
+| ----------------------------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| WebView to Rust, over the Tauri IPC | Five commands; bytes as unpadded base64url, because the IPC carries JSON            | [Solution strategy](./04-solution-strategy.md), [How it works](../02-how-it-works.md) |
+| Rust to the key store               | A signing request; a signature and the public half come back, never the private key | [Platform support](../platform-support.md)                                            |
+| App to its backend                  | The public key as a JWK at enrolment, then a compact JWS on each request            | [Getting started](../getting-started.md)                                              |
 
 ## Out of scope
 

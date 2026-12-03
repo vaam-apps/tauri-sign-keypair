@@ -127,12 +127,12 @@ Two details that differ from every other backend here:
 
 ### Reporting and refusals
 
-| Question | Answer |
-|---|---|
-| `backing` | `tee` — same reasoning as Windows: a discrete chip, but `strongbox` means Android StrongBox specifically in this vocabulary |
-| `require_hardware` | no check needed; reaching this backend means the probe succeeded |
-| `user_present` | **refuse.** A TPM can require an auth value per use, but there is no OS-level biometric prompt and no binding to a biometric enrolment — the same reasoning that refuses it on Windows |
-| probe | must **create and delete** a key, not merely open the device. Opening `/dev/tpmrm0` succeeds on a machine whose TPM then refuses key creation — the same trap that was found on both macOS and Windows |
+| Question           | Answer                                                                                                                                                                                                 |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `backing`          | `tee` — same reasoning as Windows: a discrete chip, but `strongbox` means Android StrongBox specifically in this vocabulary                                                                            |
+| `require_hardware` | no check needed; reaching this backend means the probe succeeded                                                                                                                                       |
+| `user_present`     | **refuse.** A TPM can require an auth value per use, but there is no OS-level biometric prompt and no binding to a biometric enrolment — the same reasoning that refuses it on Windows                 |
+| probe              | must **create and delete** a key, not merely open the device. Opening `/dev/tpmrm0` succeeds on a machine whose TPM then refuses key creation — the same trap that was found on both macOS and Windows |
 
 ### Validating it — still required
 

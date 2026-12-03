@@ -1,13 +1,13 @@
 # Platform support
 
-| Platform | Implementation | Backing reported | Status |
-|---|---|---|---|
-| **Android** | `AndroidKeyStore` + `java.security.Signature`, `BiometricPrompt` | `strongbox` → `tee` → `software` | Implemented, tested on emulator |
-| **iOS** | `SecKeyCreateSignature`, Secure Enclave, `LAContext` | `secure_enclave` / `keychain` | Implemented, tested on simulator |
-| **Web** (browser, no Tauri) | WebCrypto, non-extractable `CryptoKey` in IndexedDB | `software` | Implemented, unit-tested |
-| **macOS** | Secure Enclave / data-protection keychain — **requires a signed, entitled build** (see below) | `secure_enclave` / `keychain` → falls back to `software` | Implemented; enclave path not yet exercised on real hardware |
-| **Windows** | CNG, Microsoft Platform Crypto Provider (TPM) | `tee` → falls back to `software` | Implemented; **type-checked only** — no Windows machine was available |
-| **Linux** | Rust `p256` software signer; TPM 2.0 behind the off-by-default `linux-tpm` feature | `software`, or `tee` with `linux-tpm` | Software path tested. **TPM path compiles in CI, never run — see below** |
+| Platform                    | Implementation                                                                                | Backing reported                                         | Status                                                                   |
+| --------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Android**                 | `AndroidKeyStore` + `java.security.Signature`, `BiometricPrompt`                              | `strongbox` → `tee` → `software`                         | Implemented, tested on emulator                                          |
+| **iOS**                     | `SecKeyCreateSignature`, Secure Enclave, `LAContext`                                          | `secure_enclave` / `keychain`                            | Implemented, tested on simulator                                         |
+| **Web** (browser, no Tauri) | WebCrypto, non-extractable `CryptoKey` in IndexedDB                                           | `software`                                               | Implemented, unit-tested                                                 |
+| **macOS**                   | Secure Enclave / data-protection keychain — **requires a signed, entitled build** (see below) | `secure_enclave` / `keychain` → falls back to `software` | Implemented; enclave path not yet exercised on real hardware             |
+| **Windows**                 | CNG, Microsoft Platform Crypto Provider (TPM)                                                 | `tee` → falls back to `software`                         | Implemented; **type-checked only** — no Windows machine was available    |
+| **Linux**                   | Rust `p256` software signer; TPM 2.0 behind the off-by-default `linux-tpm` feature            | `software`, or `tee` with `linux-tpm`                    | Software path tested. **TPM path compiles in CI, never run — see below** |
 
 ## macOS needs an entitlement, or it silently degrades
 

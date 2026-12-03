@@ -81,7 +81,7 @@ sequenceDiagram
 The result is one string with three dot-separated parts — that is all a compact
 JWS is:
 
-```
+```text
 eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9 . eyJkZXZpY2VfaWQiOiJhYmMifQ . G7c819mlr7KMg…
 └──────── header ────────┘             └────── payload ──────┘      └── signature ──┘
         base64url of the JSON            base64url of your JSON       base64url of 64 bytes

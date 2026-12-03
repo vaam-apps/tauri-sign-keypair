@@ -7,14 +7,14 @@
 Each backend's signature is verified **against the public key it reported**,
 with a third-party verifier rather than with this project's own code:
 
-* `tests/desktop_signer.rs` verifies the Rust fallback's output with `p256`'s
+- `tests/desktop_signer.rs` verifies the Rust fallback's output with `p256`'s
   verifier, rebuilding the public key from the base64url JWK coordinates the
   plugin hands out — so a coordinate-encoding bug fails there rather than at a
   customer's device registration.
-* `guest-js/web-backend.test.ts` does the same for WebCrypto, importing the
+- `guest-js/web-backend.test.ts` does the same for WebCrypto, importing the
   reported JWK with `crypto.subtle.importKey` and verifying with
   `crypto.subtle.verify`.
-* `android/src/androidTest/.../SecureKeyStoreTest.kt` does the same on a real
+- `android/src/androidTest/.../SecureKeyStoreTest.kt` does the same on a real
   AndroidKeyStore, converting the P1363 signature back to DER for
   `java.security`'s verifier.
 
@@ -84,11 +84,11 @@ wire↔enum in exactly one place (`src/models.rs` and `src/error.rs`, `Wire.kt`,
 
 An unrecognised wire value is handled deliberately, not incidentally:
 
-| Unknown value | Result | Why |
-|---|---|---|
-| backing tag | `software` | Fail-safe. Under-reporting strength is harmless; over-reporting is a false security claim. |
-| protection tag | hard failure | **No safe default.** Guessing either way produces a key with the wrong policy baked in permanently. |
-| error code | `unknown`, raw string kept on `rawCode` | Diagnosable rather than flattened into a generic failure. |
+| Unknown value  | Result                                  | Why                                                                                                 |
+| -------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| backing tag    | `software`                              | Fail-safe. Under-reporting strength is harmless; over-reporting is a false security claim.          |
+| protection tag | hard failure                            | **No safe default.** Guessing either way produces a key with the wrong policy baked in permanently. |
+| error code     | `unknown`, raw string kept on `rawCode` | Diagnosable rather than flattened into a generic failure.                                           |
 
 The same vectors are asserted in `tests/wire_contract.rs`, `WireContractTest.kt`
 and `WireContractTests.swift`, which is what stops the three mappings drifting

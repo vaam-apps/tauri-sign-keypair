@@ -2,7 +2,7 @@
 
 ## Where things live in the repo
 
-```
+```text
 src/                    Rust plugin core
  ├── lib.rs             registration, the SignKeypairExt trait
  ├── commands.rs        the five IPC commands

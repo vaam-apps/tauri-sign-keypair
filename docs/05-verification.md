@@ -23,12 +23,12 @@ flowchart LR
     style N fill:#ffebee,stroke:#c62828,stroke-dasharray: 4 4
 ```
 
-| Backend | Verifier used | Where |
-|---|---|---|
-| Rust software | the `p256` crate's verifier | `tests/desktop_signer.rs` |
-| WebCrypto | `crypto.subtle.verify` | `guest-js/web-backend.test.ts` |
-| AndroidKeyStore | `java.security.Signature` | `android/src/androidTest/` |
-| Any, on-device | `crypto.subtle.verify` in the WebView | the example app's **verify** button |
+| Backend         | Verifier used                         | Where                               |
+| --------------- | ------------------------------------- | ----------------------------------- |
+| Rust software   | the `p256` crate's verifier           | `tests/desktop_signer.rs`           |
+| WebCrypto       | `crypto.subtle.verify`                | `guest-js/web-backend.test.ts`      |
+| AndroidKeyStore | `java.security.Signature`             | `android/src/androidTest/`          |
+| Any, on-device  | `crypto.subtle.verify` in the WebView | the example app's **verify** button |
 
 All of them also assert the signature is **exactly 64 bytes**. A DER signature is
 70–72 bytes and would fail verification roughly 1 time in 256 rather than every
@@ -78,11 +78,11 @@ So the exact strings are asserted in `tests/wire_contract.rs`,
 `WireContractTest.kt` and `WireContractTests.swift`. A rename on one side turns
 into a red build on that side, instead of a runtime failure on one platform.
 
-| Unknown value arrives | Result | Why |
-|---|---|---|
-| backing tag | `software` | under-reporting strength is harmless; over-reporting is a false claim |
-| protection tag | **hard failure** | both wrong guesses are harmful — no safe default exists |
-| error code | `unknown`, raw string kept | diagnosable rather than flattened |
+| Unknown value arrives | Result                     | Why                                                                   |
+| --------------------- | -------------------------- | --------------------------------------------------------------------- |
+| backing tag           | `software`                 | under-reporting strength is harmless; over-reporting is a false claim |
+| protection tag        | **hard failure**           | both wrong guesses are harmful — no safe default exists               |
+| error code            | `unknown`, raw string kept | diagnosable rather than flattened                                     |
 
 ---
 
